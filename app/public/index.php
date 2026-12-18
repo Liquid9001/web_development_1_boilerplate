@@ -17,6 +17,11 @@ use function FastRoute\simpleDispatcher;
  */
 $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('GET', '/', ['App\Controllers\HomeController', 'home']);
+    $r->addRoute('GET', '/login', ['App\Controllers\PageController', 'login']);
+    $r->addRoute('GET', '/register', ['App\Controllers\PageController', 'register']);
+    $r->addRoute('GET', '/dashboard', ['App\Controllers\PageController', 'dashboard']);
+    $r->addRoute('GET', '/profile/{username}', ['App\Controllers\PageController', 'profile']);
+    $r->addRoute('GET', '/games', ['App\Controllers\PageController', 'games']);
     $r->addRoute('GET', '/hello/{name}', ['App\Controllers\HelloController', 'greet']);
 });
 

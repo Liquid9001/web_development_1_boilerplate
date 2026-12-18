@@ -71,7 +71,33 @@ Example usage is wired in `app/public/index.php`: the `GET /hello/{name}` route 
 
 NGINX will now serve files in the app/public folder.
 
-Go to [http://localhost](http://localhost). You should see "Welcome home!" (from `HomeController::home`).
+Go to [http://localhost](http://localhost) to open the Game Collection Manager landing page.
+
+### Game Collection Manager Frontend Preview
+
+The frontend currently has separate public and account-demo pages. These are static previews; login, registration, Steam actions, search, filters, and account data are not connected to a backend yet.
+
+| Page | URL | What it shows |
+| --- | --- | --- |
+| Landing page | [http://localhost](http://localhost) | Product introduction, sample library covers, feature overview, How it works, and placeholder news. |
+| Log in | [http://localhost/login](http://localhost/login) | Steam and email/password login options. Neither option authenticates yet. |
+| Create account | [http://localhost/register](http://localhost/register) | Static email and password form. Username/display-name decisions are deferred. |
+| Dashboard demo | [http://localhost/dashboard](http://localhost/dashboard) | Example collection statistics, badges, library, backlog, and friend comparison. This demo route is public until authentication is implemented. |
+| Example profile | [http://localhost/profile/sample-player](http://localhost/profile/sample-player) | Fictional public collection and an example of extra details for friends. |
+| Explore games | [http://localhost/games](http://localhost/games) | A Coming soon page for the future game catalog. |
+
+Dark mode is the default. Use the theme button in the navigation to switch to light mode; the choice is saved in the browser. The sample game covers are in `app/public/assets/img/`.
+
+Bootstrap `6.0.0-alpha.2` is installed as an npm dependency. On a new machine with Node.js and npm installed, build its local CSS asset from the project root with:
+
+```bash
+cd app
+npm ci
+npm run build:assets
+cd ..
+```
+
+Then start the web app from the project root with `docker compose up -d nginx` and open [http://localhost](http://localhost). The `nginx` service starts the PHP service it depends on. Stop them with `docker compose down`.
 
 ### PHPMyAdmin
 

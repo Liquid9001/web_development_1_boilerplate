@@ -1,0 +1,10 @@
+{
+  "name": "game-collection-manager-frontend",
+  "private": true,
+  "scripts": {
+    "build:assets": "node scripts/copy-bootstrap.mjs"
+  },
+  "dependencies": {
+    "bootstrap": "6.0.0-alpha.2"
+  }
+}
